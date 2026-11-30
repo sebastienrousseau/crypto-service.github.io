@@ -7,6 +7,7 @@ __pycache__/
 # Build staging and the built site. CI builds the site and deploys it as
 # the GitHub Pages artifact; built output is never committed.
 /.build/
+/.crypto-service/
 /site/
 /public/
 /dist/

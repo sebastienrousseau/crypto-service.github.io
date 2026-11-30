@@ -19,7 +19,7 @@ permissions:
 env:
   # Same pin as mise.toml and regenerate.yml; the cache key and the
   # install step both read it.
-  SSG_VERSION: 0.0.76
+  SSG_VERSION: 0.0.77
 
 jobs:
   build-and-audit:
