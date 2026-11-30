@@ -13,9 +13,9 @@ SDKs (Java, Rust, Go, C++, .NET, Python) for its REST service.
 
 ## Requirements
 
-- [ssg](https://crates.io/crates/ssg) 0.0.76, pinned in `mise.toml`
+- [ssg](https://crates.io/crates/ssg) 0.0.77, pinned in `mise.toml`
   (`mise install`) and in the CI workflows. Without mise:
-  `cargo install ssg --locked --version 0.0.76`.
+  `cargo install ssg --locked --version 0.0.77`.
 - Python 3 (build and gate scripts use the standard library only).
 - `rsync` and GNU Make.
 
