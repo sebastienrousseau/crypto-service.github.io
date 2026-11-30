@@ -8,7 +8,7 @@ layout: page
 author: "Sebastien Rousseau"
 name: "Crypto Service"
 language: en-GB
-date: "2026-11-15"
+date: "2026-11-30"
 logo_alt: "Crypto Service Suite logo"
 light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 ---
@@ -20,10 +20,16 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 <p class="lead-text">The current suite version is {{version}}. All 18 npm packages share it; the six <a href="/sdks/">language SDKs</a> follow it from 0.0.40 onward. These summaries come from the <a href="https://github.com/sebastienrousseau/crypto-service/blob/main/CHANGELOG.md">CHANGELOG</a>, which has every entry in full.</p>
 
 <!-- history:start -->
+<article class="news-article-card" id="release-0.0.41">
+<span class="article-category font-mono">RELEASE 0.0.41 · 30 NOVEMBER 2026</span>
+<h3>0.0.41: 100% script coverage, split Pages deploy and SDK assurance reviews</h3>
+<p>Every repository script in <code>scripts/</code> now has its own test file and shared <code>runIfMain</code> entry point, and <code>pnpm run test:scripts</code> enforces 100% line, branch and function coverage. <code>.github/workflows/docs.yml</code> splits <code>build-docs</code> (<code>contents: read</code>, built with <code>ssg</code> 0.0.77 and checked on pull requests) from <code>deploy-pages</code> on <code>main</code>, fixing the post-merge <code>Found 0 artifact(s)</code> race and keeping <code>feat/*</code> pushes off <code>docs.crypto-service.co</code>. <code>GOVERNANCE.md</code> documents continuity and co-maintainer onboarding, <code>docs/releases/</code> records the verified <code>v0.0.39</code> and <code>v0.0.40</code> release notes, and the Suite consistency workflow closes its own drift issue when all eight lockstep repositories match. Dependency updates include <code>eckey-utils</code> 2.0.0, <code>openpgp</code> 6.3.3, the Fastify group, <code>typeorm</code> ^1.1.3 and <code>typescript-eslint</code> 8.74.0, with a CI-enforced 2026-12-18 expiry gate on the <code>picomatch</code> dev-tooling audit exception (GHSA-fc5q-39xc-vjpf). In lockstep, the six language SDKs add <code>docs/ASSURANCE.md</code>, their November 2026 security reviews, reproducible release builds and SBOMs (<code>docs/REPRODUCING.md</code>), and client hardening from those reviews across URL, transport, header, deadline and error-message checks.</p>
+</article>
+
 <article class="news-article-card" id="release-0.0.40">
-<span class="article-category font-mono">RELEASE 0.0.40 · IN PROGRESS</span>
-<h3>0.0.40: dependency fixes and the language SDKs</h3>
-<p>The CHANGELOG lists 0.0.40 as unreleased at the time of writing; until it is tagged, npm and GitHub serve 0.0.39. So far it adds <code>scripts/bump-version.mjs</code>, which opens the next lockstep iteration in one command; folds the Dependabot updates for the Fastify and OpenTelemetry groups, <code>commander</code> 15.1 and others, while holding <code>@fastify/otel</code> on 0.21 because 1.0 needs an unpublished <code>@opentelemetry/api</code>; makes <code>verifyFeldmanShare</code> throw crypto-lib's <code>CryptoError</code> (<code>INVALID_HEX</code>) for a non-hex commitment on every runtime; and constrains <code>fast-xml-parser</code> to 5.12 or later (Dependabot alert #148, low). The six language SDKs are first released with this version.</p>
+<span class="article-category font-mono">RELEASE 0.0.40 · 16 NOVEMBER 2026</span>
+<h3>0.0.40: OpenAPI 3.1 contract, conformance kit and the six language SDKs</h3>
+<p>First lockstep release across all eight suite repositories (ADR 0005): the 18 npm packages, the six language SDKs (Java, Rust, Go, C++, .NET and Python) and crypto-service.co, checked by <code>scripts/check-ecosystem.mjs</code>. Commits <code>openapi/crypto-service.openapi.yaml</code> with response and RFC 9457 problem schemas on every route, bearer JWT and <code>x-api-key</code> security schemes, and a 119-vector conformance kit in <code>conformance/</code>; moves <code>docs.crypto-service.co</code> onto the shared PRISM theme; and adds <code>scripts/bump-version.mjs</code> and <code>docs/sdk-contract.md</code>. Post-quantum routes now accept keys from <code>/v2/keys/generate</code>, AEAD wrong-key failures answer <code>400</code> (<code>AUTH_FAILED</code>) instead of <code>500</code>, <code>verifyFeldmanShare</code> throws <code>CryptoError</code> (<code>INVALID_HEX</code>) on every runtime, and <code>fast-xml-parser</code> is constrained to 5.12.1 or later (Dependabot alert #148).</p>
 </article>
 
 <article class="news-article-card" id="release-0.0.39">
