@@ -54,7 +54,7 @@ GitHub Pages as an artifact.
 | `content/` | One Markdown file per page (bodies are HTML). URLs follow the paths. |
 | `_layouts/` | `base`, `header`, `footer`, `page`, `index` and `404` templates. |
 | `static/` | Files copied to the site root as they are. |
-| `scripts/` | `render_version.py`, `check_links.py`, `check_versions.py`. |
+| `scripts/` | `render_version.py`, `stamp_release.py`, `check_links.py`, `check_versions.py`. |
 | `VERSION` | The suite version every page renders. |
 | `ssg.toml` | ssg configuration (below). |
 
@@ -96,9 +96,10 @@ line containing `onward`, `since`, `first released` or
 
 When crypto-service releases, its release workflow can send a
 `crypto-service-release` repository dispatch; `regenerate.yml` (also
-runnable by hand) stamps the new `VERSION`, rebuilds, runs the gates and
-exports a patch to apply on the `feat/v<version>` branch, together with a
-news entry written from the code repository's CHANGELOG.
+runnable by hand) stamps the new `VERSION`, scaffolds any missing
+`/news/#release-<version>` card from the tagged `CHANGELOG.md` and
+`.github/release-highlights.md`, rebuilds, runs the gates and exports a
+patch to review and apply on the `feat/v<version>` branch.
 
 ## Security
 
