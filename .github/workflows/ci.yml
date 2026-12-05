@@ -82,6 +82,38 @@ jobs:
       - name: Workflow lint
         uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
 
+  # The layouts come from themes/crypto-service in ssg-themes.github.io.
+  # Check the theme out at a pinned commit and fail when the committed
+  # _layouts/ differ from it, so a layout change made here without the
+  # theme change (or the reverse) is caught in review. Bump THEME_SHA in
+  # the same pull request that runs make theme-sync.
+  layouts-theme:
+    name: Layouts match the theme
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      THEME_SHA: "07dba637ac4fc8669e0fb9cc8e4083e901c83637"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the theme at its pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sebastienrousseau/ssg-themes.github.io
+          ref: ${{ env.THEME_SHA }}
+          path: .theme
+          persist-credentials: false
+
+      - name: Diff _layouts/ against the theme
+        run: |
+          make theme-sync THEME_DIR=.theme/themes/crypto-service
+          if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
+            echo "::error::_layouts/ differs from themes/crypto-service at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            exit 1
+          fi
+
   deploy:
     name: Deploy to GitHub Pages
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'

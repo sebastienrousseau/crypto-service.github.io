@@ -26,6 +26,7 @@ make build   # ./build.sh: stage content/, run ssg, publish to site/
 make audit   # build, then ssg's audit gates
 make check   # build, then every CI gate
 make serve   # build, then serve site/ on http://127.0.0.1:8099
+make theme-sync THEME_DIR=<checkout>/themes/crypto-service  # copy _layouts/ from the theme
 make clean   # remove .build/ and site/
 ```
 
@@ -62,10 +63,18 @@ GitHub Pages as an artifact.
 The design is the PRISM theme used by
 [pain001.com](https://github.com/sebastienrousseau/pain001.github.io):
 `_layouts/styles.css`, `_layouts/main.js` and `_layouts/theme-init.js` are
-PRISM's stylesheet and scripts, copied unmodified, and
-`_layouts/crypto-service.css` and `_layouts/crypto-service.js` hold this
-site's additions. See
+PRISM's stylesheet and scripts, copied unmodified apart from the font URLs
+in `styles.css`, which are relative to the stylesheet so a copy served
+under a path (the theme gallery) finds them; `_layouts/crypto-service.css`
+and `_layouts/crypto-service.js` hold this site's additions. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+`_layouts/` is a copy of `themes/crypto-service` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+Change a layout there first, then run `make theme-sync
+THEME_DIR=<checkout>/themes/crypto-service` here and bump `THEME_SHA` in
+`.github/workflows/ci.yml` in the same pull request; CI fails when the
+two differ.
 
 ## Configuration
 
