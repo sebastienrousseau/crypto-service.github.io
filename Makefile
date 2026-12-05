@@ -21,6 +21,7 @@ check: build
 	ssg audit -f ssg.toml -o site --severity warn --fail-on warn
 	python3 scripts/check_links.py site
 	python3 scripts/check_versions.py site
+	python3 scripts/check-seo.py site https://crypto-service.co
 
 serve: build
 	cd site && python3 -m http.server 8099 --bind 127.0.0.1
