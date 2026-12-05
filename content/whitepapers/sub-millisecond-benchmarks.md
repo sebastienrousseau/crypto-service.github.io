@@ -25,7 +25,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Status</h3>
+<h2>Status</h2>
 <p>
 This paper previously reported latency and throughput figures (ML-KEM-768 encapsulation in 34.1 µs, ML-DSA-65 verification in 68.4 µs, more than 100,000 operations per second, zero garbage-collection pauses) attributed to a WebAssembly SIMD core. Those figures were not produced by any committed benchmark code, and <code>@sebastienrousseau/crypto-wasm</code> contains no WebAssembly. They have been withdrawn.
 </p>
@@ -35,7 +35,7 @@ All post-quantum operations in Crypto Service Suite run in JavaScript through <c
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#sizes">1. Key, Ciphertext and Signature Sizes</a></li>
 <li><a href="#reproducibility">2. Running the Benchmarks</a></li>

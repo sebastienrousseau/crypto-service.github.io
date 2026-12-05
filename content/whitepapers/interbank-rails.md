@@ -26,7 +26,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 The worldwide migration of wholesale payment rails to the <strong>ISO 20022 standard</strong> represents the largest structural transformation in financial messaging history. However, the cryptographic security of ISO 20022 payment payloads (`pacs.008.001.10`, `pacs.009.001.10`) currently relies on classical digital signatures (W3C XML Signature with RSA-2048 or ECDSA P-256) and classical transport layer encryption.
 </p>
@@ -39,7 +39,7 @@ This technical paper specifies an operational migration architecture for Tier-1 
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#interbank-architecture">1. The High-Throughput Interbank Settlement Landscape</a></li>
 <li><a href="#iso-cryptography">2. The Cryptographic Anatomy of ISO 20022 Payloads</a></li>

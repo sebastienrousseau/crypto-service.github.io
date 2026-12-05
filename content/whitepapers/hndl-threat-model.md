@@ -26,7 +26,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 The most dangerous vector in modern cyber warfare does not involve immediate ransomware deployment, unauthorized database exfiltration, or denial-of-service disruptions. It is entirely silent. Under the <strong>Harvest-Now-Decrypt-Later (HNDL)</strong> attack paradigm, adversary state actors and cyber syndicates are systematically intercepting and archiving petabytes of encrypted corporate traffic traversing public transit networks, cloud cross-connects, and undersea optical cables.
 </p>
@@ -36,7 +36,7 @@ Because financial transactions, sovereign debt portfolios, clinical healthcare d
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#adversarial-doctrine">1. Adversary Doctrine: Petabyte-Scale Harvesting Economics</a></li>
 <li><a href="#long-dated-exposure">2. The Exposure Calculus of Long-Dated Enterprise Assets</a></li>

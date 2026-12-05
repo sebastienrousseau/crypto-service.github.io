@@ -26,7 +26,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 The global financial technology stack is confronting its most urgent cryptographic migration since the retirement of DES in the 1990s. With the official ratification of NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA), post-quantum cryptography has transitioned from theoretical academic discourse into mandatory regulatory reality.
 </p>
@@ -36,7 +36,7 @@ This paper summarises the 2027 strategic horizon. It details why waiting until 2
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#macro-timeline">1. Macroeconomic &amp; Regulatory Timelines (2025–2030)</a></li>
 <li><a href="#mathematical-lattice">2. Mathematical Rigour: Lattice Hardness Reductions (M-LWE &amp; M-SIS)</a></li>

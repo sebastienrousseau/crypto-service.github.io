@@ -25,7 +25,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 Transparent Data Encryption (TDE) at the storage layer protects against theft of disks and snapshots, but anyone who can query the database still reads plaintext. Application-level field encryption closes that gap by encrypting sensitive values before they leave application memory.
 </p>
@@ -35,7 +35,7 @@ Transparent Data Encryption (TDE) at the storage layer protects against theft of
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#tde-limitations">1. Limits of Disk-Level TDE</a></li>
 <li><a href="#envelope-orm-architecture">2. How the Adapters Encrypt Fields</a></li>

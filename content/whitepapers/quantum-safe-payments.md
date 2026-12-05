@@ -26,7 +26,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 Quantum computing threatens the foundational cryptographic algorithms securing global financial services. From wholesale interbank settlement to domestic instant payments, the infrastructure of commerce relies on asymmetric mathematical primitives—predominantly RSA and elliptic curve cryptography (ECC)—that will be rendered completely obsolete once a Cryptanalytically Relevant Quantum Computer (CRQC) is realized. Because adversaries are actively executing <em>Harvest Now, Decrypt Later (HNDL)</em> attacks against enterprise communication channels, the window for strategic preparation is not ten years away: it is present today.
 </p>
@@ -36,7 +36,7 @@ This paper outlines the systemic exposure of payment rails across the Asia-Pacif
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#threat-horizon">1. The Quantum Threat Horizon to Interbank Rails</a></li>
 <li><a href="#vulnerability-analysis">2. Vulnerability Assessment Across Payment Rails (SWIFT, RTGS, ACH)</a></li>
