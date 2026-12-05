@@ -41,10 +41,11 @@ GitHub Pages as an artifact.
    `VERSION` to each page's front matter and replacing `{{version}}` in page
    bodies (`scripts/render_version.py`);
 2. runs `ssg build -f ssg.toml`, which reads `.build/content` and the
-   templates in `_layouts/`;
-3. copies `static/` (PRISM CSS and JS, fonts, images, `robots.txt`,
-   `security.txt`, `llms.txt`) over the output root, and publishes
-   `security.txt` at `/.well-known/` as well;
+   templates in `_layouts/`, and fingerprints the stylesheets and scripts
+   kept there, adding an `integrity` hash to every reference;
+3. copies `static/` (fonts, images, `robots.txt`, `security.txt`,
+   `llms.txt`) over the output root, and publishes `security.txt` at
+   `/.well-known/` as well;
 4. replaces `site/` with the result.
 
 ## Layout
@@ -52,7 +53,7 @@ GitHub Pages as an artifact.
 | Path | Contents |
 | :--- | :--- |
 | `content/` | One Markdown file per page (bodies are HTML). URLs follow the paths. |
-| `_layouts/` | `base`, `header`, `footer`, `page`, `index` and `404` templates. |
+| `_layouts/` | `base`, `header`, `footer`, `page`, `index` and `404` templates, the PRISM stylesheet and scripts, and this site's additions. |
 | `static/` | Files copied to the site root as they are. |
 | `scripts/` | `render_version.py`, `stamp_release.py`, `check_links.py`, `check_versions.py`. |
 | `VERSION` | The suite version every page renders. |
@@ -60,8 +61,10 @@ GitHub Pages as an artifact.
 
 The design is the PRISM theme used by
 [pain001.com](https://github.com/sebastienrousseau/pain001.github.io):
-`static/css/prism.css` and `static/js/prism*.js` are copied unmodified, and
-`static/css/crypto-service-prism.css` holds this site's additions. See
+`_layouts/styles.css`, `_layouts/main.js` and `_layouts/theme-init.js` are
+PRISM's stylesheet and scripts, copied unmodified, and
+`_layouts/crypto-service.css` and `_layouts/crypto-service.js` hold this
+site's additions. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Configuration

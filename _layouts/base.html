@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 <!-- PRISM shell, as used by pain001.com. `no-js` is removed before first
-     paint by /js/prism-theme-init.js. -->
+     paint by theme-init.js. -->
 <html lang="{{language}}" class="no-js">
   <head>
     <meta charset="utf-8" />
@@ -123,12 +123,14 @@
     }
     </script>
 
-    <!-- PRISM, followed only by Crypto Service extensions. The interface
-         face is preloaded because it paints the first text. -->
+    <!-- PRISM, followed only by Crypto Service extensions. Both
+         stylesheets and every script live in _layouts/, so ssg fingerprints
+         them and adds integrity hashes. The interface face is preloaded
+         because it paints the first text. -->
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/prism.css" />
-    <link rel="stylesheet" href="/css/crypto-service-prism.css" />
-    <script src="/js/prism-theme-init.js"></script>
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+    <link rel="stylesheet" href="{{site_path}}crypto-service.css" />
+    <script src="{{site_path}}theme-init.js"></script>
   </head>
 
   <body class="prism-theme">
@@ -142,7 +144,7 @@
 
     {{> footer}}
 
-    <script src="/js/prism.js" defer></script>
-    <script src="/js/crypto-service-prism.js" defer></script>
+    <script src="{{site_path}}main.js" defer></script>
+    <script src="{{site_path}}crypto-service.js" defer></script>
   </body>
 </html>
