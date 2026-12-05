@@ -18,32 +18,32 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 <div class="solutions-overview-grid">
 <div class="solution-nav-card">
 <span class="solution-num font-mono">01</span>
-<h3><a href="#post-quantum">Post-Quantum Cryptography</a></h3>
+<h2><a href="#post-quantum">Post-Quantum Cryptography</a></h2>
 <p>NIST FIPS 203 ML-KEM, FIPS 204 ML-DSA and FIPS 205 SLH-DSA algorithms, hybrid KEMs, Composite ML-DSA and X-Wing HPKE.</p>
 </div>
 <div class="solution-nav-card">
 <span class="solution-num font-mono">02</span>
-<h3><a href="#caas-server">Self-Hosted CaaS Service &amp; SDK</a></h3>
+<h2><a href="#caas-server">Self-Hosted CaaS Service &amp; SDK</a></h2>
 <p>Self-hosted Fastify REST service, a TypeScript SDK and six language SDKs, and a scriptable CLI.</p>
 </div>
 <div class="solution-nav-card">
 <span class="solution-num font-mono">03</span>
-<h3><a href="#multi-cloud-kms">KMS Interface</a></h3>
+<h2><a href="#multi-cloud-kms">KMS Interface</a></h2>
 <p>One provider interface. AWS KMS, Google Cloud KMS, HashiCorp Vault Transit and a local provider are implemented; Azure is a stub and PKCS#11 a simulation.</p>
 </div>
 <div class="solution-nav-card">
 <span class="solution-num font-mono">04</span>
-<h3><a href="#field-encryption">Database &amp; Middleware Encryption</a></h3>
+<h2><a href="#field-encryption">Database &amp; Middleware Encryption</a></h2>
 <p>Transparent column-level encryption for Prisma ORM, TypeORM, and Express/Fastify request middleware.</p>
 </div>
 <div class="solution-nav-card">
 <span class="solution-num font-mono">05</span>
-<h3><a href="#edge-wasm">Edge Runtime Support</a></h3>
+<h2><a href="#edge-wasm">Edge Runtime Support</a></h2>
 <p>Web Crypto adapter for Cloudflare Workers, Vercel Edge, Deno, Bun and browsers.</p>
 </div>
 <div class="solution-nav-card">
 <span class="solution-num font-mono">06</span>
-<h3><a href="#governance-ai">CBOM, LSP &amp; AI Agent Tooling</a></h3>
+<h2><a href="#governance-ai">CBOM, LSP &amp; AI Agent Tooling</a></h2>
 <p>CycloneDX 1.6 CBOM generator for cryptographic inventories, Language Server Protocol, and Model Context Protocol (MCP).</p>
 </div>
 </div>

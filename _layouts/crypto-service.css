@@ -34,12 +34,33 @@
 
 .brand { gap: 0.55rem; }
 
-#mode-toggle .theme-glyph { display: none; }
-#mode-toggle .glyph-system { display: block; }
-:root[data-theme="light"] #mode-toggle .glyph-system,
-:root[data-theme="dark"] #mode-toggle .glyph-system { display: none; }
-:root[data-theme="light"] #mode-toggle .glyph-light { display: block; }
-:root[data-theme="dark"] #mode-toggle .glyph-dark { display: block; }
+/* The gallery's canonical three-state mode control (ssg-themes), the
+   one every theme carries: a 44px round button showing the state it is
+   in, with fixed colours so it reads the same on every site. */
+#mode-toggle.theme-toggle {
+  border-color: #5d6375;
+  background: #151928;
+  color: #ffffff;
+}
+#mode-toggle.theme-toggle:hover { border-color: #5d6375; background: #151928; }
+#mode-toggle .theme-icon { line-height: 1; display: inline; }
+#mode-toggle .theme-icon::before { content: "🖥️"; font-size: 1.2rem; }
+:root[data-theme="light"] #mode-toggle.theme-toggle,
+:root[data-theme="light"] #mode-toggle.theme-toggle:hover {
+  border-color: #878d9b;
+  background: #f3f4f6;
+  color: #090a0f;
+}
+:root[data-theme="light"] #mode-toggle .theme-icon::before { content: "☀️"; }
+:root[data-theme="dark"] #mode-toggle .theme-icon::before { content: "🌙"; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) #mode-toggle.theme-toggle,
+  :root:not([data-theme="dark"]) #mode-toggle.theme-toggle:hover {
+    border-color: #878d9b;
+    background: #f3f4f6;
+    color: #090a0f;
+  }
+}
 
 .breadcrumb { color: var(--hero-ink-soft); font-size: 0.85rem; margin-block-end: 1.2rem; }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
@@ -116,6 +137,11 @@ html.no-js .motion-toggle { display: none; }
 .content-body :where(h1, h2, h3, h4, h5, h6) { scroll-margin-top: 6rem; }
 .content-body :where(h2) { margin-block: 2.2em 0.7em; font-size: var(--step-2); }
 .content-body :where(h3) { margin-block: 1.6em 0.6em; font-size: var(--step-1); }
+/* The abstract and contents boxes open a paper before its first numbered
+   section, and the solution cards open their page, so their titles are
+   h2 (WCAG 1.3.1 heading order); they keep the h3 type. */
+.content-body :where(.whitepaper-doc-abstract, .research-toc-box) > h2 { margin-block: 1.6em 0.6em; font-size: var(--step-1); }
+.content-body :where(.whitepaper-doc-abstract, .research-toc-box, .solution-nav-card) > h2 { letter-spacing: -0.015em; line-height: 1.25; }
 .content-body :where(h4) { margin-block: 1.2em 0.5em; font-size: 1.0625rem; }
 .content-body :where(p, ul, ol, blockquote) { max-width: 72ch; }
 .content-body :where(p, ul, ol, pre, blockquote, table, figure) + :where(p, ul, ol, pre, blockquote, table, figure) { margin-block-start: 1.6lh; }
@@ -125,6 +151,9 @@ html.no-js .motion-toggle { display: none; }
 .content-body :where(td, th),
 .content-body :where(td, th) :where(a, code) { overflow-wrap: break-word; }
 @media screen { .content-body :where(td, th) { min-inline-size: 9rem; } }
+/* Tables scroll inside their wrapper on every page, the home page
+   included, rather than widening the page past a phone screen. */
+:where(.table-responsive, .ssg-table-scroll) { max-inline-size: 100%; overflow-x: auto; }
 .content-body .table-responsive { max-inline-size: 100%; overflow-x: auto; margin-block: var(--space-6) var(--space-8); }
 .content-body table { border-collapse: collapse; inline-size: 100%; margin-block: 1.5rem 2rem; font-size: 0.9375rem; }
 .content-body .table-responsive > table { margin: 0; }
@@ -232,7 +261,27 @@ pre.highlight { color: var(--code-plain) !important; }
 .solution-nav-card p,
 .news-article-card p { color: var(--ink-soft); font-size: 0.9375rem; }
 .content-body :where(.card, .package-card, .solution-nav-card, .book, .qa-item, .event-item, .timeline-item, .contact-card) > * + * { margin-block-start: 0.6rem; }
-.content-body :where(.card, .package-card, .solution-nav-card) :where(h3, h4) { margin-block: 0.4rem 0.5rem; font-size: 1.0625rem; }
+.content-body :where(.card, .package-card, .solution-nav-card) :where(h2, h3, h4) { margin-block: 0.4rem 0.5rem; font-size: 1.0625rem; }
+/* A link that stands alone rather than sitting in a sentence gets a
+   44px target (WCAG 2.5.5). A table row header keeps its row's height
+   through negative block margins, as the row is taller than the link's
+   one line; the others can wrap (a breadcrumb on a phone), so they grow
+   to 44px instead and nothing covers them. */
+:where(th[scope="row"]) > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  margin-block: calc((1lh - 44px) / 2);
+}
+:where(.spec-line > li, .breadcrumb li, .content-body li) > a:only-child,
+:where(.card, .package-card, .solution-nav-card, .news-article-card) :where(h2, h3, h4) > a,
+a.pill {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
 .callout-box,
 .research-toc-box { background: var(--surface-soft); }
 .card-kpi { text-align: start; }

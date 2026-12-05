@@ -16,7 +16,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#executive-synthesis">1. Executive Synthesis &amp; The 2027 Threat Landscape</a></li>
 <li><a href="#threat-model">2. Threat Modeling: Harvest Now, Decrypt Later (HNDL)</a></li>

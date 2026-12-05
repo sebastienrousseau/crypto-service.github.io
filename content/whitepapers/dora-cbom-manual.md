@@ -26,7 +26,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 The EU <strong>Digital Operational Resilience Act (DORA)</strong> requires financial entities to maintain an ICT risk management framework, and its regulatory technical standards include requirements on encryption and cryptographic key management. Knowing which algorithms your systems use is a practical first step.
 </p>
@@ -36,7 +36,7 @@ This guide shows how to produce that inventory as a <strong>CycloneDX 1.6 Crypto
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#dora-mandates">1. Where a Cryptographic Inventory Fits</a></li>
 <li><a href="#cbom-anatomy">2. What a CBOM Contains</a></li>

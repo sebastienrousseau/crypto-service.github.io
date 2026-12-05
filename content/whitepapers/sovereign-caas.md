@@ -26,7 +26,7 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 </div>
 
 <div class="whitepaper-doc-abstract">
-<h3>Executive Abstract</h3>
+<h2>Executive Abstract</h2>
 <p>
 Engineering teams that rely only on multi-tenant cloud Key Management Services accept a dependency on a third party for key custody and availability. Teams that build their own cryptographic services take on the burden of getting the primitives, interfaces and operations right.
 </p>
@@ -36,7 +36,7 @@ This paper describes a middle path: a <strong>self-hosted Cryptography-as-a-Serv
 </div>
 
 <div class="research-toc-box">
-<h3>Table of Contents</h3>
+<h2>Table of Contents</h2>
 <ol>
 <li><a href="#custodial-risk">1. Why Self-Host Cryptographic Services</a></li>
 <li><a href="#caas-topology">2. Service Topology &amp; Isolation Boundaries</a></li>

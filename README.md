@@ -26,6 +26,7 @@ make build   # ./build.sh: stage content/, run ssg, publish to site/
 make audit   # build, then ssg's audit gates
 make check   # build, then every CI gate
 make serve   # build, then serve site/ on http://127.0.0.1:8099
+make theme-sync THEME_DIR=<checkout>/themes/crypto-service  # copy _layouts/ from the theme
 make clean   # remove .build/ and site/
 ```
 
@@ -41,10 +42,11 @@ GitHub Pages as an artifact.
    `VERSION` to each page's front matter and replacing `{{version}}` in page
    bodies (`scripts/render_version.py`);
 2. runs `ssg build -f ssg.toml`, which reads `.build/content` and the
-   templates in `_layouts/`;
-3. copies `static/` (PRISM CSS and JS, fonts, images, `robots.txt`,
-   `security.txt`, `llms.txt`) over the output root, and publishes
-   `security.txt` at `/.well-known/` as well;
+   templates in `_layouts/`, and fingerprints the stylesheets and scripts
+   kept there, adding an `integrity` hash to every reference;
+3. copies `static/` (fonts, images, `robots.txt`, `security.txt`,
+   `llms.txt`) over the output root, and publishes `security.txt` at
+   `/.well-known/` as well;
 4. replaces `site/` with the result.
 
 ## Layout
@@ -52,7 +54,7 @@ GitHub Pages as an artifact.
 | Path | Contents |
 | :--- | :--- |
 | `content/` | One Markdown file per page (bodies are HTML). URLs follow the paths. |
-| `_layouts/` | `base`, `header`, `footer`, `page`, `index` and `404` templates. |
+| `_layouts/` | `base`, `header`, `footer`, `page`, `index` and `404` templates, the PRISM stylesheet and scripts, and this site's additions. |
 | `static/` | Files copied to the site root as they are. |
 | `scripts/` | `render_version.py`, `stamp_release.py`, `check_links.py`, `check_versions.py`. |
 | `VERSION` | The suite version every page renders. |
@@ -60,9 +62,19 @@ GitHub Pages as an artifact.
 
 The design is the PRISM theme used by
 [pain001.com](https://github.com/sebastienrousseau/pain001.github.io):
-`static/css/prism.css` and `static/js/prism*.js` are copied unmodified, and
-`static/css/crypto-service-prism.css` holds this site's additions. See
+`_layouts/styles.css`, `_layouts/main.js` and `_layouts/theme-init.js` are
+PRISM's stylesheet and scripts, copied unmodified apart from the font URLs
+in `styles.css`, which are relative to the stylesheet so a copy served
+under a path (the theme gallery) finds them; `_layouts/crypto-service.css`
+and `_layouts/crypto-service.js` hold this site's additions. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+`_layouts/` is a copy of `themes/crypto-service` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+Change a layout there first, then run `make theme-sync
+THEME_DIR=<checkout>/themes/crypto-service` here and bump `THEME_SHA` in
+`.github/workflows/ci.yml` in the same pull request; CI fails when the
+two differ.
 
 ## Configuration
 
