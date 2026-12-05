@@ -8,7 +8,7 @@ layout: page
 author: "Sebastien Rousseau"
 name: "Crypto Service"
 language: en-GB
-date: "2026-11-30"
+date: "2026-12-05"
 logo_alt: "Crypto Service Suite logo"
 light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 ---
@@ -20,6 +20,12 @@ light_trace_alt: "Pastel morphing gradient with organic glass droplets"
 <p class="lead-text">The current suite version is {{version}}. All 18 npm packages share it; the six <a href="/sdks/">language SDKs</a> follow it from 0.0.40 onward. These summaries come from the <a href="https://github.com/sebastienrousseau/crypto-service/blob/main/CHANGELOG.md">CHANGELOG</a>, which has every entry in full.</p>
 
 <!-- history:start -->
+<article class="news-article-card" id="release-0.0.42">
+<span class="article-category font-mono">RELEASE 0.0.42 · 5 DECEMBER 2026</span>
+<h3>0.0.42: truthful crypto-mcp results, valid CycloneDX CBOMs and lockstep SDKs</h3>
+<p>crypto-mcp results say what the tools did: <code>crypto_hybrid_kem_multi_encapsulate</code> reports <code>multi-hybrid-kem-768-aes-256-kw</code> (RFC 3394 key wrap, not AES-GCM), <code>crypto_audit_cbom</code> returns a real CycloneDX 1.6 CBOM with Shor and Grover ratings, and <code>crypto_inspect_key</code> parses certificates and keys and fingerprints the DER SubjectPublicKeyInfo. crypto-cbom writes valid CycloneDX 1.6: components carry <code>cryptoProperties</code> with schema values only, NIST categories for ML-KEM and ML-DSA come from FIPS 203 and 204, and auditing a generated CBOM no longer counts AES-ECB, DES or RC4 as quantum-safe. Ten fewer development dependencies: the complexity gate measures Cognitive Complexity with an in-house rule that scores all 1,737 workspace functions the same as <code>eslint-plugin-sonarjs</code>, which is removed with the nine packages only it needed. In lockstep with the six SDKs: Java, Rust, Go, C++, .NET and Python release 0.0.42 with their conformance pinned to this tag. The OpenAPI contract and conformance kit are unchanged from 0.0.41, so SDK code written against 0.0.41 works as it is; the SDK releases also move the Rust lockfile off a yanked <code>pin-project-lite</code> and keep the Python development environment on <code>filelock</code> 4.3.0 or later.</p>
+</article>
+
 <article class="news-article-card" id="release-0.0.41">
 <span class="article-category font-mono">RELEASE 0.0.41 · 30 NOVEMBER 2026</span>
 <h3>0.0.41: 100% script coverage, split Pages deploy and SDK assurance reviews</h3>
