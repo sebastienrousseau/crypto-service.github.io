@@ -16,3 +16,6 @@ node_modules/
 
 # Local agent worktrees
 .claude/
+
+# Wrangler state (worker/wrangler.jsonc)
+.wrangler/
