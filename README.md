@@ -31,8 +31,11 @@ make clean   # remove .build/ and site/
 ```
 
 `site/` is never committed. CI (`.github/workflows/ci.yml`) builds it on
-every push and pull request, runs the gates, and on `main` deploys it to
-GitHub Pages as an artifact.
+every push and pull request, runs the gates, and serves it from Cloudflare
+Workers static assets (`worker/wrangler.jsonc`): `main` deploys
+production on crypto-service.co, a pushed `feat/**` branch a workers.dev
+preview, and a pull request dry-runs both. Missing paths get the noindex
+`404.html` with a 404 status.
 
 ## How the build works
 
