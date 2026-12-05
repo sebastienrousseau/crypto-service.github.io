@@ -34,12 +34,33 @@
 
 .brand { gap: 0.55rem; }
 
-#mode-toggle .theme-glyph { display: none; }
-#mode-toggle .glyph-system { display: block; }
-:root[data-theme="light"] #mode-toggle .glyph-system,
-:root[data-theme="dark"] #mode-toggle .glyph-system { display: none; }
-:root[data-theme="light"] #mode-toggle .glyph-light { display: block; }
-:root[data-theme="dark"] #mode-toggle .glyph-dark { display: block; }
+/* The gallery's canonical three-state mode control (ssg-themes), the
+   one every theme carries: a 44px round button showing the state it is
+   in, with fixed colours so it reads the same on every site. */
+#mode-toggle.theme-toggle {
+  border-color: #5d6375;
+  background: #151928;
+  color: #ffffff;
+}
+#mode-toggle.theme-toggle:hover { border-color: #5d6375; background: #151928; }
+#mode-toggle .theme-icon { line-height: 1; display: inline; }
+#mode-toggle .theme-icon::before { content: "🖥️"; font-size: 1.2rem; }
+:root[data-theme="light"] #mode-toggle.theme-toggle,
+:root[data-theme="light"] #mode-toggle.theme-toggle:hover {
+  border-color: #878d9b;
+  background: #f3f4f6;
+  color: #090a0f;
+}
+:root[data-theme="light"] #mode-toggle .theme-icon::before { content: "☀️"; }
+:root[data-theme="dark"] #mode-toggle .theme-icon::before { content: "🌙"; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) #mode-toggle.theme-toggle,
+  :root:not([data-theme="dark"]) #mode-toggle.theme-toggle:hover {
+    border-color: #878d9b;
+    background: #f3f4f6;
+    color: #090a0f;
+  }
+}
 
 .breadcrumb { color: var(--hero-ink-soft); font-size: 0.85rem; margin-block-end: 1.2rem; }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
